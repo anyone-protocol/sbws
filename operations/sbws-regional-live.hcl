@@ -1,7 +1,7 @@
 variable "anyone_client_tag" {
   type        = string
   description = "The anyone client container image tag to deploy for the sbws regional live relay task"
-  default     = "631f3c9805513000a13113e8b48b6b4ce262689b" // v0.4.11.0-beta
+  default     = "aab4bb1e2e33a67243b59d5afac1cc583db7924f" // v0.4.11.0
 }
 variable "sbws_tag" {
   type        = string
@@ -68,7 +68,7 @@ job "sbws-regional-live" {
       driver = "docker"
 
       config {
-        image = "ghcr.io/anyone-protocol/ator-protocol-dev-amd64:${var.anyone_client_tag}"
+        image = "ghcr.io/anyone-protocol/ator-protocol-amd64:${var.anyone_client_tag}"
         image_pull_timeout = "45m"
         volumes = ["local/anonrc:/etc/anon/anonrc"]
       }
